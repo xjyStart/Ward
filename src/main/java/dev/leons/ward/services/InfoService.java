@@ -204,6 +204,7 @@ public class InfoService
             graphicsDto.setName(name);
 
             graphicsDto.setVramUsage(getVramUsage(snapshot.vramUsedBytes(), snapshot.vramTotalBytes()));
+            graphicsDto.setDriverVersion(snapshot.driverVersion());
             graphicsDto.setTemperature(snapshot.temperatureCelsius() >= 0
                     ? snapshot.temperatureCelsius() + " °C"
                     : "N/A");

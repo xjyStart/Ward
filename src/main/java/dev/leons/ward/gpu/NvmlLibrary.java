@@ -28,6 +28,8 @@ public interface NvmlLibrary extends Library
 
     int nvmlDeviceGetTemperature(Pointer device, int sensorType, IntByReference temperature);
 
+    int nvmlSystemGetDriverVersion(byte[] version, int length);
+
     /**
      * Utilization rates structure
      */

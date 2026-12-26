@@ -24,6 +24,11 @@ public class GraphicsDto
     private String vramUsage;
 
     /**
+     * Graphics driver version field
+     */
+    private String driverVersion;
+
+    /**
      * Graphics card temperature field
      */
     private String temperature;

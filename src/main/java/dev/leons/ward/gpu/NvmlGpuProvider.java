@@ -35,6 +35,8 @@ public class NvmlGpuProvider implements GpuMetricsProvider
 
     private static final int MAX_NAME_LENGTH = 96;
 
+    private static final int MAX_VERSION_LENGTH = 80;
+
     private static final int GPU_TEMPERATURE_SENSOR = 0;
 
     private static final int MAX_CONSECUTIVE_FAILURES = 3;
@@ -45,17 +47,20 @@ public class NvmlGpuProvider implements GpuMetricsProvider
 
     private final String name;
 
+    private final String driverVersion;
+
     private int consecutiveFailures;
 
     private boolean disabled;
 
     private boolean closed;
 
-    NvmlGpuProvider(NvmlLibrary nvml, List<Pointer> deviceHandles, String name)
+    NvmlGpuProvider(NvmlLibrary nvml, List<Pointer> deviceHandles, String name, String driverVersion)
     {
         this.nvml = nvml;
         this.deviceHandles = List.copyOf(deviceHandles);
         this.name = name;
+        this.driverVersion = driverVersion;
     }
 
     /**
@@ -134,8 +139,9 @@ public class NvmlGpuProvider implements GpuMetricsProvider
         }
 
         String name = readName(nvml, handles.get(0));
+        String driverVersion = readDriverVersion(nvml);
 
-        return Optional.of(new NvmlGpuProvider(nvml, handles, name));
+        return Optional.of(new NvmlGpuProvider(nvml, handles, name, driverVersion));
     }
 
     private static String readName(NvmlLibrary nvml, Pointer handle)
@@ -150,6 +156,20 @@ public class NvmlGpuProvider implements GpuMetricsProvider
         String name = toString(buffer);
 
         return name.isEmpty() ? "NVIDIA GPU" : name;
+    }
+
+    private static String readDriverVersion(NvmlLibrary nvml)
+    {
+        byte[] buffer = new byte[MAX_VERSION_LENGTH];
+
+        if (nvml.nvmlSystemGetDriverVersion(buffer, buffer.length) != NVML_SUCCESS)
+        {
+            return "Unknown";
+        }
+
+        String version = toString(buffer);
+
+        return version.isEmpty() ? "Unknown" : version;
     }
 
     private static String toString(byte[] buffer)
@@ -235,6 +255,7 @@ public class NvmlGpuProvider implements GpuMetricsProvider
             return Optional.of(new GpuSnapshot(
                     name,
                     deviceHandles.size(),
+                    driverVersion,
                     utilizationSum / successfulCards,
                     vramTotal,
                     vramUsed,

@@ -93,7 +93,8 @@ public class NvmlGpuProviderTest {
         NvmlGpuProvider provider = new NvmlGpuProvider(
                 nvml,
                 List.of(handleOne, handleTwo),
-                "NVIDIA GeForce RTX 4090");
+                "NVIDIA GeForce RTX 4090",
+                "550.54.15");
 
         Optional<GpuSnapshot> result = provider.sample();
 
@@ -101,6 +102,7 @@ public class NvmlGpuProviderTest {
         GpuSnapshot snapshot = result.get();
         assertEquals("NVIDIA GeForce RTX 4090", snapshot.name());
         assertEquals(2, snapshot.cardCount());
+        assertEquals("550.54.15", snapshot.driverVersion());
         assertEquals(50, snapshot.utilizationPercent());
         assertEquals(vramPerCard * 2, snapshot.vramTotalBytes());
         assertEquals(vramUsedPerCard * 2, snapshot.vramUsedBytes());
@@ -116,7 +118,7 @@ public class NvmlGpuProviderTest {
         when(nvml.nvmlDeviceGetUtilizationRates(eq(handle), any(NvmlLibrary.NvmlUtilization.class)))
                 .thenReturn(15);
 
-        NvmlGpuProvider provider = new NvmlGpuProvider(nvml, List.of(handle), "NVIDIA GPU");
+        NvmlGpuProvider provider = new NvmlGpuProvider(nvml, List.of(handle), "NVIDIA GPU", "Unknown");
 
         assertTrue(provider.sample().isEmpty());
         assertTrue(provider.isAvailable());
@@ -136,7 +138,7 @@ public class NvmlGpuProviderTest {
     @Test
     void testCloseShutsDownNvmlOnce() {
         Pointer handle = mock(Pointer.class);
-        NvmlGpuProvider provider = new NvmlGpuProvider(nvml, List.of(handle), "NVIDIA GPU");
+        NvmlGpuProvider provider = new NvmlGpuProvider(nvml, List.of(handle), "NVIDIA GPU", "Unknown");
 
         provider.close();
         provider.close();

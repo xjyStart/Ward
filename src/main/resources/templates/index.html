@@ -150,7 +150,7 @@
                             </div>
                             <div class = "label-hw-info">
                                 <div class = "hw-type">Graphics</div>
-                                <div class = "hw-name" th:text = "${info.graphics.name}" th:title = "${info.graphics.name}"></div>
+                                <div class = "hw-name" th:text = "${info.graphics.name}" th:title = "${info.graphics.name + ' | Driver ' + info.graphics.driverVersion}"></div>
                             </div>
                         </div>
                         <div class = "usage">

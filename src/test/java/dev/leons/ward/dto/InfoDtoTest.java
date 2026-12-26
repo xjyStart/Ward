@@ -56,6 +56,7 @@ public class InfoDtoTest {
         GraphicsDto graphicsDto = new GraphicsDto();
         graphicsDto.setName("NVIDIA GeForce RTX 4090");
         graphicsDto.setVramUsage("12.5 / 24 GiB");
+        graphicsDto.setDriverVersion("550.54.15");
         graphicsDto.setTemperature("65 °C");
         
         // Act
@@ -80,6 +81,7 @@ public class InfoDtoTest {
 
         assertEquals("NVIDIA GeForce RTX 4090", infoDto.getGraphics().getName());
         assertEquals("12.5 / 24 GiB", infoDto.getGraphics().getVramUsage());
+        assertEquals("550.54.15", infoDto.getGraphics().getDriverVersion());
         assertEquals("65 °C", infoDto.getGraphics().getTemperature());
     }
 }

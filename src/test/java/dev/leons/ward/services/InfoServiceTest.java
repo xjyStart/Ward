@@ -173,6 +173,7 @@ public class InfoServiceTest {
         GpuSnapshot snapshot = new GpuSnapshot(
                 "NVIDIA GeForce RTX 4090",
                 2,
+                "550.54.15",
                 42,
                 51539607552L, // 48 GiB
                 10737418240L, // 10 GiB
@@ -187,6 +188,7 @@ public class InfoServiceTest {
         assertNotNull(graphicsDto);
         assertEquals("NVIDIA GeForce RTX 4090 ×2", graphicsDto.getName());
         assertEquals("10.0 / 48 GiB", graphicsDto.getVramUsage());
+        assertEquals("550.54.15", graphicsDto.getDriverVersion());
         assertEquals("65 °C", graphicsDto.getTemperature());
     }
 }
