@@ -70,21 +70,37 @@
     --left-detailed-hw-info-first: 0.822rem;
     --left-detailed-hw-info-second: 8.104rem;
     --left-detailed-hw-info-third: 15.385rem;
+    --left-detailed-hw-info-compact-first: 0.406rem;
+    --left-detailed-hw-info-compact-second: 5.406rem;
+    --left-detailed-hw-info-compact-third: 10.406rem;
     --left-dividers-first: 7.313rem;
     --left-dividers-second: 14.563rem;
+    --left-dividers-compact-first: 5.306rem;
+    --left-dividers-compact-second: 10.306rem;
     --left-uptime-rectangle-grid: 2.23rem;
     --left-chart-label: 1.5rem;
     --left-chart-triangle-grid-first: 34.375rem;
     --left-chart-triangle-grid-second: 38.25rem;
     --left-chart-triangle-grid-third: 42.125rem;
+    --left-chart-triangle-grid-fourth: 42.125rem;
+    --left-chart-triangle-grid-four-first: 30.5rem;
+    --left-chart-triangle-grid-four-second: 34.375rem;
+    --left-chart-triangle-grid-four-third: 38.25rem;
     --left-chart-rectangle-grid-first: 33.25rem;
     --left-chart-rectangle-grid-second: 37.125rem;
     --left-chart-rectangle-grid-third: 41rem;
+    --left-chart-rectangle-grid-fourth: 41rem;
+    --left-chart-rectangle-grid-four-first: 29.375rem;
+    --left-chart-rectangle-grid-four-second: 33.25rem;
+    --left-chart-rectangle-grid-four-third: 37.125rem;
     --left-chart-container: 1.5rem;
     --left-error-div: 13.25rem;
     --left-code: 1.813rem;
     --left-title: 1.813rem;
     --left-explanation: 1.813rem;
+
+    /* right */
+    --right-hw-usage-compact: 2.25rem;
 
     /* margin */
     --margin-hardware-icon: 0.65rem;
@@ -93,6 +109,7 @@
     --margin-right-form-squares-grid-div: 0.488rem;
     --margin-right-theme-buttons-first: 1.938rem;
     --margin-right-usage-value: 2.937rem;
+    --margin-right-usage-value-compact: 2.75rem;
     --margin-right-values-grid-div: 0.125rem;
     --margin-right-labels-grid-div: 0.125rem;
 
@@ -125,6 +142,7 @@
     --height-usage: 5.313rem;
     --height-main-hw-info: 100%;
     --height-usage-value-span: 5.8rem;
+    --height-usage-value-span-compact: 4.875rem;
     --height-usage-underline: 0.313rem;
     --height-footer: 3.125rem;
     --height-inner-dot: 0.75rem;
@@ -169,11 +187,14 @@
     --width-hw-logo: 3.75rem;
     --width-usage: 18.875rem;
     --width-usage-value-span: 2.224rem;
+    --width-usage-value-span-compact: 1.875rem;
+    --width-label-hw-info-compact: calc(100% - 6.625rem);
     --width-info-label: 9.5rem;
     --width-usage-underline: 9.5rem;
     --width-footer: 100%;
     --width-inner-dot: 0.75rem;
     --width-detailed-hw-info-div: 5.625rem;
+    --width-detailed-hw-info-div-compact: 5rem;
     --width-dividers-div: 0.063rem;
     --width-announcement: 21.875rem;
     --width-uptime: 100%;
@@ -194,6 +215,7 @@
     --max-width-index-lg: 47.5rem;
     --max-width-index-md: 23.75rem;
     --max-width-col-sm-12-col-md-6-col-lg-6-col-xl-4: 23.75rem;
+    --max-width-col-sm-12-col-md-6-col-lg-6-col-xl-3: 17.8125rem;
     --max-width-col-lg-12-col-xl-8: 47.5rem;
 
     /* min-width */
@@ -202,6 +224,7 @@
     --min-width-index-lg: 47.5rem;
     --min-width-index-md: 23.75rem;
     --min-width-col-sm-12-col-md-6-col-lg-6-col-xl-4: 23.75rem;
+    --min-width-col-sm-12-col-md-6-col-lg-6-col-xl-3: 17.8125rem;
     --min-width-col-lg-12-col-xl-8: 47.5rem;
     --min-width-error: 71.25rem;
 

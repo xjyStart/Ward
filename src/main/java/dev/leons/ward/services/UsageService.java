@@ -3,6 +3,8 @@ package dev.leons.ward.services;
 import dev.leons.ward.Ward;
 import dev.leons.ward.dto.UsageDto;
 import dev.leons.ward.exceptions.ApplicationNotConfiguredException;
+import dev.leons.ward.gpu.GpuMetricsProvider;
+import dev.leons.ward.gpu.GpuSnapshot;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import oshi.SystemInfoFFM;
@@ -29,6 +31,13 @@ public class UsageService
      */
     @Autowired
     private SystemInfoFFM systemInfo;
+
+    /**
+     * Autowired GpuMetricsProvider object
+     * Used for getting graphics card usage
+     */
+    @Autowired
+    private GpuMetricsProvider gpuMetricsProvider;
 
     /**
      * Gets processor usage
@@ -104,6 +113,18 @@ public class UsageService
     }
 
     /**
+     * Gets graphics card usage
+     *
+     * @return int that display graphics card usage
+     */
+    private int getGpu()
+    {
+        return gpuMetricsProvider.sample()
+                .map(GpuSnapshot::utilizationPercent)
+                .orElse(0);
+    }
+
+    /**
      * Used to deliver dto to corresponding controller
      *
      * @return ResponseEntityWrapperAsset filled with usageDto
@@ -117,6 +138,7 @@ public class UsageService
             usageDto.setProcessor(getProcessor());
             usageDto.setRam(getRam());
             usageDto.setStorage(getStorage());
+            usageDto.setGpu(getGpu());
 
             return usageDto;
         }

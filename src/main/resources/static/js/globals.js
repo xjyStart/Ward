@@ -11,6 +11,11 @@ let background;
 
 
 /**
+ * Used to determine if GPU monitoring is available
+ */
+let gpuAvailable;
+
+/**
  * Used to determine background color
  */
 let backgroundColor;
@@ -86,6 +91,26 @@ let currentProcCount;
 let storageLabelsArray;
 
 /**
+ * Used to hold values of graphics card usage
+ */
+let gpuLabelsArray;
+
+/**
+ * Used to hold value of total video memory
+ */
+let currentGpuVram;
+
+/**
+ * Used to hold value of graphics card temperature
+ */
+let currentGpuTemperature;
+
+/**
+ * Used to hold value of graphics driver version
+ */
+let currentGpuDriver;
+
+/**
  * Used to hold values of total storage
  */
 let currentTotalStorage
@@ -109,6 +134,11 @@ let ramTriangle;
  * Used to manipulate storage triangle div
  */
 let storageTriangle;
+
+/**
+ * Used to manipulate graphics card triangle div
+ */
+let gpuTriangle;
 
 /**
  * Used to determine left cloud
@@ -151,4 +181,5 @@ let chart;
 function globalsInitialization()
 {
     html = document.getElementById("html");
+    gpuAvailable = html.getAttribute("gpuAvailable") === "true";
 }

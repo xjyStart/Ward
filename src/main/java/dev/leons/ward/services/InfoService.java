@@ -1,12 +1,14 @@
 package dev.leons.ward.services;
 
 import dev.leons.ward.Ward;
+import dev.leons.ward.dto.GraphicsDto;
 import dev.leons.ward.dto.InfoDto;
 import dev.leons.ward.dto.MachineDto;
 import dev.leons.ward.dto.ProcessorDto;
 import dev.leons.ward.dto.StorageDto;
 import dev.leons.ward.components.UtilitiesComponent;
 import dev.leons.ward.exceptions.ApplicationNotConfiguredException;
+import dev.leons.ward.gpu.GpuMetricsProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import oshi.SystemInfoFFM;
@@ -42,6 +44,13 @@ public class InfoService
      */
     @Autowired
     private UtilitiesComponent utilitiesComponent;
+
+    /**
+     * Autowired GpuMetricsProvider object
+     * Used for getting graphics card information
+     */
+    @Autowired
+    private GpuMetricsProvider gpuMetricsProvider;
 
     /**
      * Converts frequency to most readable format
@@ -178,6 +187,32 @@ public class InfoService
     }
 
     /**
+     * Gets graphics card information
+     *
+     * @return GraphicsDto with filled fields or null if GPU monitoring is unavailable
+     */
+    private GraphicsDto getGraphics()
+    {
+        return gpuMetricsProvider.sample().map(snapshot ->
+        {
+            GraphicsDto graphicsDto = new GraphicsDto();
+
+            String name = snapshot.cardCount() > 1
+                    ? snapshot.name() + " ×" + snapshot.cardCount()
+                    : snapshot.name();
+            graphicsDto.setName(name);
+
+            graphicsDto.setTotalVram(getConvertedCapacity(snapshot.vramTotalBytes()));
+            graphicsDto.setDriverVersion(snapshot.driverVersion());
+            graphicsDto.setTemperature(snapshot.temperatureCelsius() >= 0
+                    ? snapshot.temperatureCelsius() + " °C"
+                    : "N/A");
+
+            return graphicsDto;
+        }).orElse(null);
+    }
+
+    /**
      * Used to deliver dto to corresponding controller
      *
      * @return InfoDto filled with server info
@@ -191,6 +226,7 @@ public class InfoService
             infoDto.setProcessor(getProcessor());
             infoDto.setMachine(getMachine());
             infoDto.setStorage(getStorage());
+            infoDto.setGraphics(getGraphics());
 
             return infoDto;
         }

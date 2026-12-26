@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th = "http://www.thymeleaf.org" id = "html" lang = "en" th:attr = "theme = ${theme}, enableFog = ${enableFog}, backgroundColor = ${backgroundColor}">
+<html xmlns:th = "http://www.thymeleaf.org" id = "html" lang = "en" th:attr = "theme = ${theme}, enableFog = ${enableFog}, backgroundColor = ${backgroundColor}, gpuAvailable = ${info.graphics != null}">
     <head>
         <meta charset = "UTF-8">
         <title th:text = "${serverName}"></title>
@@ -27,7 +27,7 @@
         <script type = "text/javascript" th:inline = "javascript"> backgroundInitialization(); </script>
         <div class = "container index">
             <div class = "row">
-                <div class = "col-sm-12 col-md-6 col-lg-6 col-xl-4 px-3">
+                <div class = "col-sm-12 col-md-6 col-lg-6 col-xl-3 px-3">
                     <div class = "card">
                         <div class = "header">
                             <div class = "hw-logo first">
@@ -35,7 +35,7 @@
                             </div>
                             <div class = "label-hw-info">
                                 <div class = "hw-type">Processor</div>
-                                <div class = "hw-name" th:text = "${info.processor.name}"></div>
+                                <div class = "hw-name" th:text = "${info.processor.name}" th:title = "${info.processor.name}"></div>
                             </div>
                         </div>
                         <div class = "usage">
@@ -65,7 +65,7 @@
                         </div>
                     </div>
                 </div>
-                <div class = "col-sm-12 col-md-6 col-lg-6 col-xl-4 px-3">
+                <div class = "col-sm-12 col-md-6 col-lg-6 col-xl-3 px-3">
                     <div class = "card">
                         <div class = "header">
                             <div class = "hw-logo second">
@@ -73,7 +73,7 @@
                             </div>
                             <div class = "label-hw-info">
                                 <div class = "hw-type">Memory</div>
-                                <div class = "hw-name" th:text = "${info.machine.operatingSystem}"></div>
+                                <div class = "hw-name" th:text = "${info.machine.operatingSystem}" th:title = "${info.machine.operatingSystem}"></div>
 
                             </div>
                         </div>
@@ -104,7 +104,7 @@
                         </div>
                     </div>
                 </div>
-                <div class = "col-sm-12 col-md-6 col-lg-6 col-xl-4 px-3">
+                <div class = "col-sm-12 col-md-6 col-lg-6 col-xl-3 px-3">
                     <div class = "card">
                         <div class = "header">
                             <div class = "hw-logo third">
@@ -112,7 +112,7 @@
                             </div>
                             <div class = "label-hw-info">
                                 <div class = "hw-type">Storage</div>
-                             <div class = "hw-name" th:text = "${info.storage.mainStorage}"></div>
+                             <div class = "hw-name" th:text = "${info.storage.mainStorage}" th:title = "${info.storage.mainStorage}"></div>
                             </div>
                         </div>
                         <div class = "usage">
@@ -134,6 +134,44 @@
                                 <div id = "currentTotalStorage" class = "first" th:text = "${info.storage.total}"></div>
                                 <div id = "currentDiskCount" class = "second" th:text = "${info.storage.diskCount}"></div>
                                 <div class = "third" th:text = "${info.storage.swapAmount}"></div>
+                            </div>
+                            <div class = "dividers">
+                                <div class = "first"></div>
+                                <div class = "second"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class = "col-sm-12 col-md-6 col-lg-6 col-xl-3 px-3" th:if = "${info.graphics != null}">
+                    <div class = "card">
+                        <div class = "header">
+                            <div class = "hw-logo fourth">
+                                <img class = "hardware-icon" th:src = "@{/img/icons/gpu.png}" />
+                            </div>
+                            <div class = "label-hw-info">
+                                <div class = "hw-type">Graphics</div>
+                                <div class = "hw-name" th:text = "${info.graphics.name}" th:title = "${info.graphics.name}"></div>
+                            </div>
+                        </div>
+                        <div class = "usage">
+                            <div class = "main-hw-info">
+                                <div class = "hw-usage">
+                                    <div class = "usage-value">
+                                        <span id = "gpu-hundreds" class = "first">0</span>
+                                        <span id = "gpu-tens" class = "second">0</span>
+                                        <span id = "gpu-ones" class = "third">0</span>
+                                    </div>
+                                    <div class = "usage-postfix">%</div>
+                                </div>
+                                <p class = "info-label">GPU USAGE</p>
+                                <div class = "usage-underline fourth"></div>
+                            </div>
+                        </div>
+                        <div class = "footer fourth">
+                            <div class = "detailed-hw-info">
+                                <div id = "currentGpuVram" class = "first" th:text = "${info.graphics.totalVram}"></div>
+                                <div id = "currentGpuTemperature" class = "second" th:text = "${info.graphics.temperature}"></div>
+                                <div id = "currentGpuDriver" class = "third" th:text = "${info.graphics.driverVersion}"></div>
                             </div>
                             <div class = "dividers">
                                 <div class = "first"></div>
@@ -173,15 +211,17 @@
                 <div class = "col-lg-12 col-xl-8 px-3 sm-hidden">
                     <div class = "card">
                         <div class = "chart-label">Hardware Utilization (%)</div>
-                        <div class = "chart-triangle-grid">
+                        <div class = "chart-triangle-grid" th:classappend = "${info.graphics != null} ? 'four'">
                             <div id = "processor-triangle" class = "first"></div>
                             <div id = "ram-triangle" class = "second"></div>
                             <div id = "storage-triangle" class = "third"></div>
+                            <div id = "gpu-triangle" class = "fourth" th:if = "${info.graphics != null}"></div>
                         </div>
-                        <div class = "chart-rectangle-grid">
+                        <div class = "chart-rectangle-grid" th:classappend = "${info.graphics != null} ? 'four'">
                             <div id = "processor-rectangle" class = "first"></div>
                             <div id = "ram-rectangle" class = "second"></div>
                             <div id = "storage-rectangle" class = "third"></div>
+                            <div id = "gpu-rectangle" class = "fourth" th:if = "${info.graphics != null}"></div>
                         </div>
                         <div class = "chart-container">
                             <canvas id = "chart-body"></canvas>

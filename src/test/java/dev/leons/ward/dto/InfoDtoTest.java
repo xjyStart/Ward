@@ -14,21 +14,25 @@ public class InfoDtoTest {
         ProcessorDto processorDto = new ProcessorDto();
         MachineDto machineDto = new MachineDto();
         StorageDto storageDto = new StorageDto();
+        GraphicsDto graphicsDto = new GraphicsDto();
         
         // Initial state should be null
         assertNull(infoDto.getProcessor());
         assertNull(infoDto.getMachine());
         assertNull(infoDto.getStorage());
+        assertNull(infoDto.getGraphics());
         
         // Act - set values
         infoDto.setProcessor(processorDto);
         infoDto.setMachine(machineDto);
         infoDto.setStorage(storageDto);
+        infoDto.setGraphics(graphicsDto);
         
         // Assert - getters should return the set values
         assertEquals(processorDto, infoDto.getProcessor());
         assertEquals(machineDto, infoDto.getMachine());
         assertEquals(storageDto, infoDto.getStorage());
+        assertEquals(graphicsDto, infoDto.getGraphics());
     }
     
     @Test
@@ -48,12 +52,19 @@ public class InfoDtoTest {
         
         StorageDto storageDto = new StorageDto();
         storageDto.setTotal("1.0 TB");
+
+        GraphicsDto graphicsDto = new GraphicsDto();
+        graphicsDto.setName("NVIDIA GeForce RTX 4090");
+        graphicsDto.setTotalVram("24 GiB");
+        graphicsDto.setDriverVersion("550.54.15");
+        graphicsDto.setTemperature("65 °C");
         
         // Act
         InfoDto infoDto = new InfoDto();
         infoDto.setProcessor(processorDto);
         infoDto.setMachine(machineDto);
         infoDto.setStorage(storageDto);
+        infoDto.setGraphics(graphicsDto);
         
         // Assert
         assertEquals("Test Processor", infoDto.getProcessor().getName());
@@ -67,5 +78,10 @@ public class InfoDtoTest {
         assertEquals("1 Processor", infoDto.getMachine().getProcCount());
         
         assertEquals("1.0 TB", infoDto.getStorage().getTotal());
+
+        assertEquals("NVIDIA GeForce RTX 4090", infoDto.getGraphics().getName());
+        assertEquals("24 GiB", infoDto.getGraphics().getTotalVram());
+        assertEquals("550.54.15", infoDto.getGraphics().getDriverVersion());
+        assertEquals("65 °C", infoDto.getGraphics().getTemperature());
     }
 }

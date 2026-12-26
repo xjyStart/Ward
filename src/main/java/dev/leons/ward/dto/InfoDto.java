@@ -27,4 +27,9 @@ public class InfoDto
      * Storage info field
      */
     private StorageDto storage;
+
+    /**
+     * Graphics info field, null when GPU monitoring is unavailable
+     */
+    private GraphicsDto graphics;
 }

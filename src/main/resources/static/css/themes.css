@@ -68,12 +68,15 @@ html[theme = "light"]
     --background-hw-logo-first: var(--blue-light);
     --background-hw-logo-second: var(--red-light);
     --background-hw-logo-third: var(--green-light);
+    --background-hw-logo-fourth: var(--orange-light);
     --background-usage-underline-first: var(--blue-light);
     --background-usage-underline-second: var(--red-light);
     --background-usage-underline-third: var(--green-light);
+    --background-usage-underline-fourth: var(--orange-light);
     --background-footer-first: var(--blue-light);
     --background-footer-second: var(--red-light);
     --background-footer-third: var(--green-light);
+    --background-footer-fourth: var(--orange-light);
     --background-dividers-div: var(--white);
     --background-uptime: var(--linear-gradient-uptime-light);
     --background-values-grid-div: var(--white-opacity-70);
@@ -81,12 +84,14 @@ html[theme = "light"]
     --background-chart-rectangle-grid-first: var(--blue-light);
     --background-chart-rectangle-grid-second: var(--red-light);
     --background-chart-rectangle-grid-third: var(--green-light);
+    --background-chart-rectangle-grid-fourth: var(--orange-light);
     --background-error-div: var(--white);
 
     /* border-color */
     --border-color-chart-triangle-grid-first: var(--blue);
     --border-color-chart-triangle-grid-second: var(--red);
     --border-color-chart-triangle-grid-third: var(--green);
+    --border-color-chart-triangle-grid-fourth: var(--orange);
 }
 
 /* dark */
@@ -142,12 +147,15 @@ html[theme = "dark"]
     --background-hw-logo-first: var(--blue-light);
     --background-hw-logo-second: var(--red-light);
     --background-hw-logo-third: var(--green-light);
+    --background-hw-logo-fourth: var(--orange-light);
     --background-usage-underline-first: var(--blue-light);
     --background-usage-underline-second: var(--red-light);
     --background-usage-underline-third: var(--green-light);
+    --background-usage-underline-fourth: var(--orange-light);
     --background-footer-first: var(--blue);
     --background-footer-second: var(--red);
     --background-footer-third: var(--green);
+    --background-footer-fourth: var(--orange);
     --background-dividers-div: var(--grey-dark);
     --background-uptime: var(--grey-dark);
     --background-values-grid-div: var(--grey-opacity-70);
@@ -155,10 +163,12 @@ html[theme = "dark"]
     --background-chart-rectangle-grid-first: var(--blue-light);
     --background-chart-rectangle-grid-second: var(--red-light);
     --background-chart-rectangle-grid-third: var(--green-light);
+    --background-chart-rectangle-grid-fourth: var(--orange-light);
     --background-error-div: var(--grey-dark);
 
     /* border-color */
     --border-color-chart-triangle-grid-first: var(--blue);
     --border-color-chart-triangle-grid-second: var(--red);
     --border-color-chart-triangle-grid-third: var(--green);
+    --border-color-chart-triangle-grid-fourth: var(--orange);
 }

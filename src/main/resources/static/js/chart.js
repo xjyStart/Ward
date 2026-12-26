@@ -7,12 +7,18 @@ function chartInitialization()
     const processorRectangle = document.getElementById("processor-rectangle");
     const ramRectangle = document.getElementById("ram-rectangle");
     const storageRectangle = document.getElementById("storage-rectangle");
+    const gpuRectangle = document.getElementById("gpu-rectangle");
 
     const ctx = document.getElementById("chart-body").getContext("2d");
 
     processorTriangle = document.getElementById("processor-triangle");
     ramTriangle = document.getElementById("ram-triangle");
     storageTriangle = document.getElementById("storage-triangle");
+
+    if (gpuAvailable)
+    {
+        gpuTriangle = document.getElementById("gpu-triangle");
+    }
 
     const dataLight =
     {
@@ -100,6 +106,37 @@ function chartInitialization()
                 ]
         }
     }
+    const gpuDatasetLight =
+    {
+        borderWidth: 1.5,
+        borderColor: "rgba(255, 145, 32, 1)",
+        pointRadius: 2,
+        pointHoverRadius: 3,
+        pointBackgroundColor: "rgba(255, 255, 255, 1)",
+        pointHoverBackgroundColor: "rgba(255, 240, 224, 1)",
+        backgroundColor: "rgba(255, 240, 224, 0.3)",
+        fill:true,
+        data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    };
+    const gpuDatasetDark =
+    {
+        borderWidth: 1.5,
+        borderColor: "rgba(255, 145, 32, 1)",
+        pointRadius: 2,
+        pointHoverRadius: 3,
+        pointBackgroundColor: "rgba(255, 255, 255, 1)",
+        pointHoverBackgroundColor: "rgba(255, 240, 224, 1)",
+        backgroundColor: "rgba(255, 240, 224, 0.3)",
+        fill:true,
+        data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    };
+
+    if (gpuAvailable)
+    {
+        dataLight.data.datasets.push(gpuDatasetLight);
+        dataDark.data.datasets.push(gpuDatasetDark);
+    }
+
     const options =
     {
         type: "line",
@@ -161,6 +198,11 @@ function chartInitialization()
     processorRectangle.addEventListener("click", (event) => {hideDataset(event.target || event.srcElement)});
     ramRectangle.addEventListener("click", (event) => {hideDataset(event.target || event.srcElement)});
     storageRectangle.addEventListener("click", (event) => {hideDataset(event.target || event.srcElement)});
+
+    if (gpuAvailable && gpuRectangle)
+    {
+        gpuRectangle.addEventListener("click", (event) => {hideDataset(event.target || event.srcElement)});
+    }
 }
 
 /**
@@ -172,11 +214,17 @@ function chartInitialization()
 function chartTick(usageData)
 {
     const datasets = chart.data.datasets;
+    const usageDataArray =
+    [
+        usageData.processor,
+        usageData.ram,
+        usageData.storage,
+        usageData.gpu || 0
+    ];
 
     for (let i = 0; i < datasets.length; i++)
     {
         const dataset = datasets[i].data;
-        const usageDataArray = Object.values(usageData);
 
         for (let k = 0; k < dataset.length - 1; k++)
         {
@@ -216,6 +264,16 @@ function hideDataset(element)
             storageTriangle.style.animation = (chart.getDatasetMeta(2).hidden) ? "fade-in-triangle 0.5s forwards" : "fade-out-triangle 0.5s forwards";
 
             chart.getDatasetMeta(2).hidden = (chart.getDatasetMeta(2).hidden) ? false : true;
+            break;
+        }
+        case "gpu-rectangle":
+        {
+            if (gpuTriangle)
+            {
+                gpuTriangle.style.animation = (chart.getDatasetMeta(3).hidden) ? "fade-in-triangle 0.5s forwards" : "fade-out-triangle 0.5s forwards";
+            }
+
+            chart.getDatasetMeta(3).hidden = (chart.getDatasetMeta(3).hidden) ? false : true;
             break;
         }
     }

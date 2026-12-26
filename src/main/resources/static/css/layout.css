@@ -396,6 +396,11 @@ body {
     min-width: var(--min-width-col-sm-12-col-md-6-col-lg-6-col-xl-4);
 }
 
+.col-sm-12.col-md-6.col-lg-6.col-xl-3 {
+    max-width: var(--max-width-col-sm-12-col-md-6-col-lg-6-col-xl-4);
+    min-width: var(--min-width-col-sm-12-col-md-6-col-lg-6-col-xl-4);
+}
+
 .col-lg-12.col-xl-8 {
     max-width: var(--max-width-col-lg-12-col-xl-8);
     min-width: var(--min-width-col-lg-12-col-xl-8);
@@ -436,6 +441,10 @@ body {
 
 .hw-logo.third {
     background: var(--background-hw-logo-third);
+}
+
+.hw-logo.fourth {
+    background: var(--background-hw-logo-fourth);
 }
 
 .label-hw-info {
@@ -539,6 +548,10 @@ body {
     background: var(--background-usage-underline-third);
 }
 
+.usage-underline.fourth {
+    background: var(--background-usage-underline-fourth);
+}
+
 .footer {
     position: absolute;
     bottom: 0;
@@ -557,6 +570,10 @@ body {
 
 .footer.third {
     background: var(--background-footer-third);
+}
+
+.footer.fourth {
+    background: var(--background-footer-fourth);
 }
 
 .inner-dot {
@@ -594,6 +611,83 @@ body {
 
 .detailed-hw-info > .third {
     left: var(--left-detailed-hw-info-third);
+}
+
+@media only screen and (min-width: 75.001rem) {
+    .col-sm-12.col-md-6.col-lg-6.col-xl-3 {
+        max-width: var(--max-width-col-sm-12-col-md-6-col-lg-6-col-xl-3);
+        min-width: var(--min-width-col-sm-12-col-md-6-col-lg-6-col-xl-3);
+    }
+
+    .col-xl-3 .label-hw-info {
+        width: var(--width-label-hw-info-compact);
+    }
+
+    .col-xl-3 .hw-name {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: var(--font-size-11pt);
+    }
+
+    .col-xl-3 .usage {
+        width: calc(100% - 3rem);
+    }
+
+    .col-xl-3 .main-hw-info {
+        width: 100%;
+    }
+
+    .col-xl-3 .hw-usage > div {
+        right: var(--right-hw-usage-compact);
+        font-size: var(--font-size-52pt);
+    }
+
+    .col-xl-3 .usage-value {
+        margin-right: var(--margin-right-usage-value-compact);
+    }
+
+    .col-xl-3 .usage-value > span {
+        height: var(--height-usage-value-span-compact);
+        width: var(--width-usage-value-span-compact);
+    }
+
+    .col-xl-3 .info-label {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .col-xl-3 .usage-underline {
+        right: calc(50% - (var(--width-usage-underline) / 2));
+    }
+
+    .col-xl-3 .detailed-hw-info > div {
+        width: var(--width-detailed-hw-info-div-compact);
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: var(--font-size-12pt);
+    }
+
+    .col-xl-3 .detailed-hw-info > .first {
+        left: var(--left-detailed-hw-info-compact-first);
+    }
+
+    .col-xl-3 .detailed-hw-info > .second {
+        left: var(--left-detailed-hw-info-compact-second);
+    }
+
+    .col-xl-3 .detailed-hw-info > .third {
+        left: var(--left-detailed-hw-info-compact-third);
+    }
+
+    .col-xl-3 .dividers > .first {
+        left: var(--left-dividers-compact-first);
+    }
+
+    .col-xl-3 .dividers > .second {
+        left: var(--left-dividers-compact-second);
+    }
 }
 
 .dividers {
@@ -711,6 +805,23 @@ body {
     border-color: var(--border-color-chart-triangle-grid-third) transparent;
 }
 
+.chart-triangle-grid > .fourth {
+    left: var(--left-chart-triangle-grid-fourth);
+    border-color: var(--border-color-chart-triangle-grid-fourth) transparent;
+}
+
+.chart-triangle-grid.four > .first {
+    left: var(--left-chart-triangle-grid-four-first);
+}
+
+.chart-triangle-grid.four > .second {
+    left: var(--left-chart-triangle-grid-four-second);
+}
+
+.chart-triangle-grid.four > .third {
+    left: var(--left-chart-triangle-grid-four-third);
+}
+
 .chart-rectangle-grid {
     position: absolute;
     top: var(--top-chart-rectangle-grid);
@@ -741,6 +852,23 @@ body {
 .chart-rectangle-grid > .third {
     left: var(--left-chart-rectangle-grid-third);
     background: var(--background-chart-rectangle-grid-third);
+}
+
+.chart-rectangle-grid > .fourth {
+    left: var(--left-chart-rectangle-grid-fourth);
+    background: var(--background-chart-rectangle-grid-fourth);
+}
+
+.chart-rectangle-grid.four > .first {
+    left: var(--left-chart-rectangle-grid-four-first);
+}
+
+.chart-rectangle-grid.four > .second {
+    left: var(--left-chart-rectangle-grid-four-second);
+}
+
+.chart-rectangle-grid.four > .third {
+    left: var(--left-chart-rectangle-grid-four-third);
 }
 
 .chart-container {

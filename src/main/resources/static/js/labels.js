@@ -22,6 +22,16 @@ function labelsInitialization()
         document.getElementById("storage-tens"),
         document.getElementById("storage-ones")
     ];
+
+    if (gpuAvailable)
+    {
+        gpuLabelsArray =
+        [
+            document.getElementById("gpu-hundreds"),
+            document.getElementById("gpu-tens"),
+            document.getElementById("gpu-ones")
+        ];
+    }
 }
 
 /**
@@ -31,7 +41,13 @@ function labelsInitialization()
  */
 function labelsTick(usageData)
 {
-    const usageDataArray = Object.values(usageData);
+    const usageDataArray =
+    [
+        usageData.processor,
+        usageData.ram,
+        usageData.storage,
+        usageData.gpu || 0
+    ];
 
     for (let i = 0; i < usageDataArray.length; i++)
     {
@@ -50,6 +66,14 @@ function labelsTick(usageData)
             case 2:
             {
                 formatLabels(storageLabelsArray, usageDataArray[i]);
+                break;
+            }
+            case 3:
+            {
+                if (gpuAvailable)
+                {
+                    formatLabels(gpuLabelsArray, usageDataArray[i]);
+                }
                 break;
             }
         }

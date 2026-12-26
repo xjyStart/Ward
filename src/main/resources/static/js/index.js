@@ -11,6 +11,13 @@ function indexInitialization()
     currentTotalStorage = document.getElementById("currentTotalStorage");
     currentDiskCount = document.getElementById("currentDiskCount");
 
+    if (gpuAvailable)
+    {
+        currentGpuVram = document.getElementById("currentGpuVram");
+        currentGpuTemperature = document.getElementById("currentGpuTemperature");
+        currentGpuDriver = document.getElementById("currentGpuDriver");
+    }
+
     cloudLeft = document.getElementById("cloud-left");
     cloudRight = document.getElementById("cloud-right");
 
@@ -34,15 +41,16 @@ function showCards()
     const cards = document.getElementsByClassName("card");
     const versionLabel = document.getElementById("project-version");
 
-    const randomSequenceArray = getRandomSequenceArray();
+    const randomSequenceArray = getRandomSequenceArray(cards.length);
 
     for (let i = 0; i < cards.length; i++)
     {
         setTimeout(()=> 
         {
-            cards[randomSequenceArray[i]].style.opacity = "1";
+            const card = cards[randomSequenceArray[i]];
+            card.style.opacity = "1";
 
-            if (randomSequenceArray[i] === 4)
+            if (card.contains(versionLabel))
             {
                 versionLabel.style.opacity = "1";
             }
@@ -52,14 +60,16 @@ function showCards()
 
 /**
  * Generates random sequence
+ *
+ * @param {*} length sequence length
  */
-function getRandomSequenceArray()
+function getRandomSequenceArray(length)
 {
     const buffer = [];
 
-    while (buffer.length < 5)
+    while (buffer.length < length)
     {
-        const randomNumber = Math.floor(Math.random() * 5);
+        const randomNumber = Math.floor(Math.random() * length);
 
         if ((buffer.indexOf(randomNumber) === -1))
         {
@@ -107,6 +117,13 @@ function sendInfoRequest()
             currentProcCount.innerHTML = response.machine.procCount;
             currentTotalStorage.innerHTML = response.storage.total;
             currentDiskCount.innerHTML = response.storage.diskCount;
+
+            if (gpuAvailable && response.graphics)
+            {
+                currentGpuVram.innerHTML = response.graphics.totalVram;
+                currentGpuTemperature.innerHTML = response.graphics.temperature;
+                currentGpuDriver.innerHTML = response.graphics.driverVersion;
+            }
 
             sendUptimeRequest();
         }

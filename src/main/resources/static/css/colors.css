@@ -47,6 +47,11 @@
     --green-form: rgba(212, 242, 225, 1);
     --green: rgba(8, 193, 141, 1);
 
+    /* orange */
+    --orange-light: rgba(255, 176, 91, 1);
+    --orange-form: rgba(255, 240, 224, 1);
+    --orange: rgba(255, 145, 32, 1);
+
     /* purple */
     --purple-light: rgba(228, 227, 239, 1);
 }

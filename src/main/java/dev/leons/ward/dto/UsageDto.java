@@ -27,4 +27,9 @@ public class UsageDto
      * Storage usage field
      */
     private int storage;
+
+    /**
+     * Graphics card usage field
+     */
+    private int gpu;
 }

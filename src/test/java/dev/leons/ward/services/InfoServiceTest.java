@@ -2,10 +2,13 @@ package dev.leons.ward.services;
 
 import dev.leons.ward.Ward;
 import dev.leons.ward.components.UtilitiesComponent;
+import dev.leons.ward.dto.GraphicsDto;
 import dev.leons.ward.dto.InfoDto;
 import dev.leons.ward.dto.MachineDto;
 import dev.leons.ward.dto.ProcessorDto;
 import dev.leons.ward.dto.StorageDto;
+import dev.leons.ward.gpu.GpuMetricsProvider;
+import dev.leons.ward.gpu.GpuSnapshot;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,14 +23,15 @@ import oshi.hardware.CentralProcessor;
 import oshi.hardware.GlobalMemory;
 import oshi.hardware.HWDiskStore;
 import oshi.hardware.HardwareAbstractionLayer;
-import oshi.hardware.PhysicalMemory;
 import oshi.software.os.OperatingSystem;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -40,6 +44,9 @@ public class InfoServiceTest {
 
     @Mock
     private UtilitiesComponent utilitiesComponent;
+
+    @Mock
+    private GpuMetricsProvider gpuMetricsProvider;
 
     @Mock
     private HardwareAbstractionLayer hardware;
@@ -89,60 +96,60 @@ public class InfoServiceTest {
         }
     }
 
-    @Test
-    void testGetInfo() throws Exception {
-        // Arrange
+    private void arrangeHardware() {
         String processorName = "Test Processor";
         int coreCount = 4;
         long[] frequencies = new long[] { 3000000000L };
-        String formattedFrequency = "3.0 GHz";
-        String architecture = "x64";
         String osName = "Test OS";
         String osVersion = "1.0";
         long totalMemory = 8589934592L; // 8 GB
-        String formattedMemory = "8.0 GB";
         long totalStorage = 1099511627776L; // 1 TB
-        String formattedStorage = "1.0 TB";
-        
+
         // Mock processor details
         when(processorIdentifier.getName()).thenReturn(processorName);
         when(processorIdentifier.isCpu64bit()).thenReturn(true);
         when(processor.getLogicalProcessorCount()).thenReturn(coreCount);
         when(processor.getCurrentFreq()).thenReturn(frequencies);
-        
+
         // Mock OS details
         when(operatingSystem.getFamily()).thenReturn(osName);
         when(osVersionInfo.getVersion()).thenReturn(osVersion);
         when(operatingSystem.getBitness()).thenReturn(64);
         when(operatingSystem.getProcessCount()).thenReturn(1);
-        
+
         // Mock memory details
         when(memory.getTotal()).thenReturn(totalMemory);
         when(memory.getPhysicalMemory()).thenReturn(Collections.emptyList());
-        
+
         // Mock storage details
         when(hardware.getDiskStores()).thenReturn(List.of(diskStore));
         when(diskStore.getSize()).thenReturn(totalStorage);
         when(diskStore.getModel()).thenReturn("Test Disk");
         when(memory.getVirtualMemory().getSwapTotal()).thenReturn(4294967296L); // 4 GB
-        
+    }
+
+    @Test
+    void testGetInfo() throws Exception {
+        // Arrange
+        arrangeHardware();
+
         // Act
         InfoDto result = infoService.getInfo();
-        
+
         // Assert
         assertNotNull(result);
         
         ProcessorDto processorDto = result.getProcessor();
         assertNotNull(processorDto);
-        assertEquals(processorName, processorDto.getName());
-        assertEquals(coreCount + " Cores", processorDto.getCoreCount());
+        assertEquals("Test Processor", processorDto.getName());
+        assertEquals(4 + " Cores", processorDto.getCoreCount());
         // We can't directly test the formatted frequency as it's calculated internally
         assertNotNull(processorDto.getClockSpeed());
         assertEquals("64-bit", processorDto.getBitDepth());
         
         MachineDto machineDto = result.getMachine();
         assertNotNull(machineDto);
-        assertEquals(osName + " " + osVersion, machineDto.getOperatingSystem());
+        assertEquals("Test OS 1.0", machineDto.getOperatingSystem());
         // We can't directly test the formatted memory as it's calculated internally
         assertNotNull(machineDto.getTotalRam());
         assertEquals("64-bit", machineDto.getRamTypeOrOSBitDepth());
@@ -154,5 +161,33 @@ public class InfoServiceTest {
         assertNotNull(storageDto.getTotal());
         assertEquals("1 Disk", storageDto.getDiskCount());
         assertNotNull(storageDto.getSwapAmount());
+
+        // GPU monitoring is unavailable by default
+        assertNull(result.getGraphics());
+    }
+
+    @Test
+    void testGetInfoWithGpu() throws Exception {
+        // Arrange
+        arrangeHardware();
+        GpuSnapshot snapshot = new GpuSnapshot(
+                "NVIDIA GeForce RTX 4090",
+                2,
+                "550.54.15",
+                42,
+                51539607552L, // 48 GiB
+                65);
+        when(gpuMetricsProvider.sample()).thenReturn(Optional.of(snapshot));
+
+        // Act
+        InfoDto result = infoService.getInfo();
+
+        // Assert
+        GraphicsDto graphicsDto = result.getGraphics();
+        assertNotNull(graphicsDto);
+        assertEquals("NVIDIA GeForce RTX 4090 ×2", graphicsDto.getName());
+        assertEquals("48 GiB", graphicsDto.getTotalVram());
+        assertEquals("550.54.15", graphicsDto.getDriverVersion());
+        assertEquals("65 °C", graphicsDto.getTemperature());
     }
 }
