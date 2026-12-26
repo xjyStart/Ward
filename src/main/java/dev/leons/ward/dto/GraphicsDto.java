@@ -19,14 +19,9 @@ public class GraphicsDto
     private String name;
 
     /**
-     * Total video memory field
+     * Video memory usage field in used/total format
      */
-    private String totalVram;
-
-    /**
-     * Graphics driver version field
-     */
-    private String driverVersion;
+    private String vramUsage;
 
     /**
      * Graphics card temperature field

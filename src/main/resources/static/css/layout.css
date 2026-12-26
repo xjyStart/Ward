@@ -576,6 +576,37 @@ body {
     background: var(--background-footer-fourth);
 }
 
+.gpu-hw-info {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    font-size: var(--font-size-14pt);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-detailed-hw-info-div);
+}
+
+.gpu-hw-info > div {
+    width: 60%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gpu-hw-info > .second {
+    width: 40%;
+}
+
+.gpu-divider {
+    position: absolute;
+    top: 0;
+    left: 60%;
+    height: var(--height-dividers-div);
+    width: var(--width-dividers-div);
+    background: var(--background-dividers-div);
+}
+
 .inner-dot {
     position: absolute;
     top: var(--top-inner-dot);

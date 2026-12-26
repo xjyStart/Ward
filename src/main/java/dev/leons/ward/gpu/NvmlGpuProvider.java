@@ -35,8 +35,6 @@ public class NvmlGpuProvider implements GpuMetricsProvider
 
     private static final int MAX_NAME_LENGTH = 96;
 
-    private static final int MAX_VERSION_LENGTH = 80;
-
     private static final int GPU_TEMPERATURE_SENSOR = 0;
 
     private static final int MAX_CONSECUTIVE_FAILURES = 3;
@@ -47,20 +45,17 @@ public class NvmlGpuProvider implements GpuMetricsProvider
 
     private final String name;
 
-    private final String driverVersion;
-
     private int consecutiveFailures;
 
     private boolean disabled;
 
     private boolean closed;
 
-    NvmlGpuProvider(NvmlLibrary nvml, List<Pointer> deviceHandles, String name, String driverVersion)
+    NvmlGpuProvider(NvmlLibrary nvml, List<Pointer> deviceHandles, String name)
     {
         this.nvml = nvml;
         this.deviceHandles = List.copyOf(deviceHandles);
         this.name = name;
-        this.driverVersion = driverVersion;
     }
 
     /**
@@ -139,9 +134,8 @@ public class NvmlGpuProvider implements GpuMetricsProvider
         }
 
         String name = readName(nvml, handles.get(0));
-        String driverVersion = readDriverVersion(nvml);
 
-        return Optional.of(new NvmlGpuProvider(nvml, handles, name, driverVersion));
+        return Optional.of(new NvmlGpuProvider(nvml, handles, name));
     }
 
     private static String readName(NvmlLibrary nvml, Pointer handle)
@@ -156,20 +150,6 @@ public class NvmlGpuProvider implements GpuMetricsProvider
         String name = toString(buffer);
 
         return name.isEmpty() ? "NVIDIA GPU" : name;
-    }
-
-    private static String readDriverVersion(NvmlLibrary nvml)
-    {
-        byte[] buffer = new byte[MAX_VERSION_LENGTH];
-
-        if (nvml.nvmlSystemGetDriverVersion(buffer, buffer.length) != NVML_SUCCESS)
-        {
-            return "Unknown";
-        }
-
-        String version = toString(buffer);
-
-        return version.isEmpty() ? "Unknown" : version;
     }
 
     private static String toString(byte[] buffer)
@@ -223,6 +203,7 @@ public class NvmlGpuProvider implements GpuMetricsProvider
         {
             int utilizationSum = 0;
             long vramTotal = 0;
+            long vramUsed = 0;
             int maxTemperature = -1;
             int successfulCards = 0;
 
@@ -238,6 +219,7 @@ public class NvmlGpuProvider implements GpuMetricsProvider
                 DeviceSample sample = deviceSample.get();
                 utilizationSum += sample.utilization();
                 vramTotal += sample.vramTotal();
+                vramUsed += sample.vramUsed();
                 maxTemperature = Math.max(maxTemperature, sample.temperature());
                 successfulCards++;
             }
@@ -253,9 +235,9 @@ public class NvmlGpuProvider implements GpuMetricsProvider
             return Optional.of(new GpuSnapshot(
                     name,
                     deviceHandles.size(),
-                    driverVersion,
                     utilizationSum / successfulCards,
                     vramTotal,
+                    vramUsed,
                     maxTemperature));
         }
         catch (Throwable throwable)
@@ -287,7 +269,7 @@ public class NvmlGpuProvider implements GpuMetricsProvider
                 ? temperature.getValue()
                 : -1;
 
-        return Optional.of(new DeviceSample(utilization.gpu, memory.total, temperatureValue));
+        return Optional.of(new DeviceSample(utilization.gpu, memory.total, memory.used, temperatureValue));
     }
 
     private void registerFailure()
@@ -314,7 +296,7 @@ public class NvmlGpuProvider implements GpuMetricsProvider
         safeShutdown(nvml);
     }
 
-    private record DeviceSample(int utilization, long vramTotal, int temperature)
+    private record DeviceSample(int utilization, long vramTotal, long vramUsed, int temperature)
     {
     }
 }

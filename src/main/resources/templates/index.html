@@ -168,15 +168,11 @@
                             </div>
                         </div>
                         <div class = "footer fourth">
-                            <div class = "detailed-hw-info">
-                                <div id = "currentGpuVram" class = "first" th:text = "${info.graphics.totalVram}"></div>
+                            <div class = "gpu-hw-info">
+                                <div id = "currentGpuVram" class = "first" th:text = "${info.graphics.vramUsage}" th:title = "${'VRAM ' + info.graphics.vramUsage}"></div>
                                 <div id = "currentGpuTemperature" class = "second" th:text = "${info.graphics.temperature}"></div>
-                                <div id = "currentGpuDriver" class = "third" th:text = "${info.graphics.driverVersion}"></div>
                             </div>
-                            <div class = "dividers">
-                                <div class = "first"></div>
-                                <div class = "second"></div>
-                            </div>
+                            <div class = "gpu-divider"></div>
                         </div>
                     </div>
                 </div>

@@ -106,11 +106,6 @@ let currentGpuVram;
 let currentGpuTemperature;
 
 /**
- * Used to hold value of graphics driver version
- */
-let currentGpuDriver;
-
-/**
  * Used to hold values of total storage
  */
 let currentTotalStorage

@@ -20,6 +20,7 @@ import oshi.software.os.OperatingSystem;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -202,14 +203,36 @@ public class InfoService
                     : snapshot.name();
             graphicsDto.setName(name);
 
-            graphicsDto.setTotalVram(getConvertedCapacity(snapshot.vramTotalBytes()));
-            graphicsDto.setDriverVersion(snapshot.driverVersion());
+            graphicsDto.setVramUsage(getVramUsage(snapshot.vramUsedBytes(), snapshot.vramTotalBytes()));
             graphicsDto.setTemperature(snapshot.temperatureCelsius() >= 0
                     ? snapshot.temperatureCelsius() + " °C"
                     : "N/A");
 
             return graphicsDto;
         }).orElse(null);
+    }
+
+    /**
+     * Formats used and total video memory into a compact used/total string
+     *
+     * @param usedBytes used video memory in bytes
+     * @param totalBytes total video memory in bytes
+     * @return formatted video memory usage
+     */
+    private String getVramUsage(final long usedBytes, final long totalBytes)
+    {
+        if (totalBytes >= 1_073_741_824L)
+        {
+            double usedGiB = usedBytes / 1_073_741_824.0;
+            long totalGiB = Math.round(totalBytes / 1_073_741_824.0);
+
+            return String.format(Locale.US, "%.1f / %d GiB", usedGiB, totalGiB);
+        }
+
+        long usedMiB = Math.round(usedBytes / 1_048_576.0);
+        long totalMiB = Math.round(totalBytes / 1_048_576.0);
+
+        return usedMiB + " / " + totalMiB + " MiB";
     }
 
     /**

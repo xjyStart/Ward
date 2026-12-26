@@ -15,7 +15,6 @@ function indexInitialization()
     {
         currentGpuVram = document.getElementById("currentGpuVram");
         currentGpuTemperature = document.getElementById("currentGpuTemperature");
-        currentGpuDriver = document.getElementById("currentGpuDriver");
     }
 
     cloudLeft = document.getElementById("cloud-left");
@@ -120,9 +119,9 @@ function sendInfoRequest()
 
             if (gpuAvailable && response.graphics)
             {
-                currentGpuVram.innerHTML = response.graphics.totalVram;
+                currentGpuVram.innerHTML = response.graphics.vramUsage;
+                currentGpuVram.title = "VRAM " + response.graphics.vramUsage;
                 currentGpuTemperature.innerHTML = response.graphics.temperature;
-                currentGpuDriver.innerHTML = response.graphics.driverVersion;
             }
 
             sendUptimeRequest();

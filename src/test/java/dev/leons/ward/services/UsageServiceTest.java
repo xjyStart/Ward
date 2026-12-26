@@ -92,9 +92,9 @@ public class UsageServiceTest {
         GpuSnapshot snapshot = new GpuSnapshot(
                 "NVIDIA GeForce RTX 4090",
                 1,
-                "550.54.15",
                 42,
                 25769803776L, // 24 GiB
+                4294967296L, // 4 GiB
                 65);
         when(gpuMetricsProvider.sample()).thenReturn(Optional.of(snapshot));
 
