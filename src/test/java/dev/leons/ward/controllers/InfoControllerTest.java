@@ -72,7 +72,7 @@ public class InfoControllerTest {
                 .andExpect(jsonPath("$.processor.clockSpeed").value("3.0 GHz"))
                 .andExpect(jsonPath("$.processor.bitDepth").value("64-bit"))
                 .andExpect(jsonPath("$.machine.operatingSystem").value("Test OS"))
-                .andExpect(jsonPath("$.machine.totalRam").value("8.0 GB"))
+                .andExpect(jsonPath("$.machine.memoryUsage").value("6.0 / 8 GiB RAM"))
                 .andExpect(jsonPath("$.machine.ramTypeOrOSBitDepth").value("DDR4"))
                 .andExpect(jsonPath("$.machine.procCount").value("1 Processor"))
                 .andExpect(jsonPath("$.storage.total").value("1.0 TB"));
@@ -97,7 +97,7 @@ public class InfoControllerTest {
 
         MachineDto machineDto = new MachineDto();
         machineDto.setOperatingSystem("Test OS");
-        machineDto.setTotalRam("8.0 GB");
+        machineDto.setMemoryUsage("6.0 / 8 GiB RAM");
         machineDto.setRamTypeOrOSBitDepth("DDR4");
         machineDto.setProcCount("1 Processor");
 

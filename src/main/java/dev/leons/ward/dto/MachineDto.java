@@ -19,9 +19,9 @@ public class MachineDto
     private String operatingSystem;
 
     /**
-     * Amount of total installed ram field
+     * Amount of used and total installed ram field
      */
-    private String totalRam;
+    private String memoryUsage;
 
     /**
      * Ram generation field

@@ -7,6 +7,7 @@ function indexInitialization()
     showCards();
 
     currentClockSpeed = document.getElementById("currentClockSpeed");
+    currentMemoryUsage = document.getElementById("currentMemoryUsage");
     currentProcCount = document.getElementById("currentProcCount");
     currentTotalStorage = document.getElementById("currentTotalStorage");
     currentDiskCount = document.getElementById("currentDiskCount");
@@ -113,6 +114,8 @@ function sendInfoRequest()
             const response = JSON.parse(this.response);
 
             currentClockSpeed.innerHTML = response.processor.clockSpeed;
+            currentMemoryUsage.innerHTML = response.machine.memoryUsage;
+            currentMemoryUsage.title = "RAM " + response.machine.memoryUsage;
             currentProcCount.innerHTML = response.machine.procCount;
             currentTotalStorage.innerHTML = response.storage.total;
             currentDiskCount.innerHTML = response.storage.diskCount;

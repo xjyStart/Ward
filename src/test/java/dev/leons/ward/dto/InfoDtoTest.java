@@ -46,7 +46,7 @@ public class InfoDtoTest {
         
         MachineDto machineDto = new MachineDto();
         machineDto.setOperatingSystem("Test OS");
-        machineDto.setTotalRam("8.0 GB");
+        machineDto.setMemoryUsage("6.0 / 8 GiB RAM");
         machineDto.setRamTypeOrOSBitDepth("64-bit");
         machineDto.setProcCount("1 Processor");
         
@@ -73,7 +73,7 @@ public class InfoDtoTest {
         assertEquals("64-bit", infoDto.getProcessor().getBitDepth());
         
         assertEquals("Test OS", infoDto.getMachine().getOperatingSystem());
-        assertEquals("8.0 GB", infoDto.getMachine().getTotalRam());
+        assertEquals("6.0 / 8 GiB RAM", infoDto.getMachine().getMemoryUsage());
         assertEquals("64-bit", infoDto.getMachine().getRamTypeOrOSBitDepth());
         assertEquals("1 Processor", infoDto.getMachine().getProcCount());
         

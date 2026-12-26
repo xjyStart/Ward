@@ -142,7 +142,9 @@ public class InfoService
         machineDto.setOperatingSystem(osDescription);
 
         long totalRam = globalMemory.getTotal();
-        machineDto.setTotalRam(getConvertedCapacity(totalRam) + " RAM");
+        long availableRam = globalMemory.getAvailable();
+        long usedRam = Math.max(0L, totalRam - availableRam);
+        machineDto.setMemoryUsage(getUsedTotalCapacity(usedRam, totalRam) + " RAM");
 
         Optional<PhysicalMemory> physicalMemoryOptional = globalMemory.getPhysicalMemory().stream().findFirst();
         String ramTypeOrOSBitDepth;
@@ -203,7 +205,7 @@ public class InfoService
                     : snapshot.name();
             graphicsDto.setName(name);
 
-            graphicsDto.setVramUsage(getVramUsage(snapshot.vramUsedBytes(), snapshot.vramTotalBytes()));
+            graphicsDto.setVramUsage(getUsedTotalCapacity(snapshot.vramUsedBytes(), snapshot.vramTotalBytes()));
             graphicsDto.setDriverVersion(snapshot.driverVersion());
             graphicsDto.setTemperature(snapshot.temperatureCelsius() >= 0
                     ? snapshot.temperatureCelsius() + " °C"
@@ -214,13 +216,13 @@ public class InfoService
     }
 
     /**
-     * Formats used and total video memory into a compact used/total string
+     * Formats used and total capacity into a compact used/total string
      *
-     * @param usedBytes used video memory in bytes
-     * @param totalBytes total video memory in bytes
-     * @return formatted video memory usage
+     * @param usedBytes used capacity in bytes
+     * @param totalBytes total capacity in bytes
+     * @return formatted capacity usage
      */
-    private String getVramUsage(final long usedBytes, final long totalBytes)
+    private String getUsedTotalCapacity(final long usedBytes, final long totalBytes)
     {
         if (totalBytes >= 1_073_741_824L)
         {

@@ -73,7 +73,7 @@
                             </div>
                             <div class = "label-hw-info">
                                 <div class = "hw-type">Memory</div>
-                                <div class = "hw-name" th:text = "${info.machine.operatingSystem}" th:title = "${info.machine.operatingSystem}"></div>
+                                <div class = "hw-name" th:text = "${info.machine.operatingSystem}" th:title = "${info.machine.operatingSystem + ' | ' + info.machine.ramTypeOrOSBitDepth}"></div>
 
                             </div>
                         </div>
@@ -92,15 +92,11 @@
                             </div>
                         </div>
                         <div class = "footer second">
-                            <div class = "detailed-hw-info">
-                                <div class = "first" th:text = "${info.machine.totalRam}"></div>
-                                <div class = "second" th:text = "${info.machine.ramTypeOrOSBitDepth}"></div>
-                                <div id = "currentProcCount" class = "third" th:text = "${info.machine.procCount}"></div>
+                            <div class = "dual-hw-info">
+                                <div id = "currentMemoryUsage" class = "first" th:text = "${info.machine.memoryUsage}" th:title = "${'RAM ' + info.machine.memoryUsage}"></div>
+                                <div id = "currentProcCount" class = "second" th:text = "${info.machine.procCount}"></div>
                             </div>
-                            <div class = "dividers">
-                                <div class = "first"></div>
-                                <div class = "second"></div>
-                            </div>
+                            <div class = "dual-divider"></div>
                         </div>
                     </div>
                 </div>
@@ -168,11 +164,11 @@
                             </div>
                         </div>
                         <div class = "footer fourth">
-                            <div class = "gpu-hw-info">
+                            <div class = "dual-hw-info">
                                 <div id = "currentGpuVram" class = "first" th:text = "${info.graphics.vramUsage}" th:title = "${'VRAM ' + info.graphics.vramUsage}"></div>
                                 <div id = "currentGpuTemperature" class = "second" th:text = "${info.graphics.temperature}"></div>
                             </div>
-                            <div class = "gpu-divider"></div>
+                            <div class = "dual-divider"></div>
                         </div>
                     </div>
                 </div>

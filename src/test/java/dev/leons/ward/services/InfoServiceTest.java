@@ -119,6 +119,7 @@ public class InfoServiceTest {
 
         // Mock memory details
         when(memory.getTotal()).thenReturn(totalMemory);
+        when(memory.getAvailable()).thenReturn(2147483648L); // 2 GB available
         when(memory.getPhysicalMemory()).thenReturn(Collections.emptyList());
 
         // Mock storage details
@@ -150,8 +151,7 @@ public class InfoServiceTest {
         MachineDto machineDto = result.getMachine();
         assertNotNull(machineDto);
         assertEquals("Test OS 1.0", machineDto.getOperatingSystem());
-        // We can't directly test the formatted memory as it's calculated internally
-        assertNotNull(machineDto.getTotalRam());
+        assertEquals("6.0 / 8 GiB RAM", machineDto.getMemoryUsage());
         assertEquals("64-bit", machineDto.getRamTypeOrOSBitDepth());
         assertNotNull(machineDto.getProcCount());
         

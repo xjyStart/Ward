@@ -86,6 +86,11 @@ let ramLabelsArray;
 let currentProcCount;
 
 /**
+ * Used to hold value of used and total memory
+ */
+let currentMemoryUsage;
+
+/**
  * Used to hold values ones of processor usage
  */
 let storageLabelsArray;

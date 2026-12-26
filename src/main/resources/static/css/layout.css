@@ -576,7 +576,7 @@ body {
     background: var(--background-footer-fourth);
 }
 
-.gpu-hw-info {
+.dual-hw-info {
     display: flex;
     align-items: center;
     height: 100%;
@@ -586,7 +586,7 @@ body {
     color: var(--color-detailed-hw-info-div);
 }
 
-.gpu-hw-info > div {
+.dual-hw-info > div {
     width: 60%;
     text-align: center;
     white-space: nowrap;
@@ -594,11 +594,11 @@ body {
     text-overflow: ellipsis;
 }
 
-.gpu-hw-info > .second {
+.dual-hw-info > .second {
     width: 40%;
 }
 
-.gpu-divider {
+.dual-divider {
     position: absolute;
     top: 0;
     left: 60%;
